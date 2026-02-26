@@ -1,0 +1,23 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Ensure .htaccess is not blocking index.php or config.php
+    <FilesMatch "^(index\.php|config\.php)$">
+        Require all granted
+    </FilesMatch>
+
+    # Remove index.php from URLs
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [L]
+
+    # The following block is removed from .htaccess because <Directory> is not allowed here.
+    # If you need to block PHP execution in /uploads/, configure that in your Apache configuration.
+    #
+    # <Directory "/uploads">
+    #     <FilesMatch "\.(php|php5|php7|php8)$">
+    #         Require all denied
+    #     </FilesMatch>
+    # </Directory>
+</IfModule>
